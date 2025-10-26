@@ -1,0 +1,21 @@
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Ignore local Jupyter checkpoints (optional)
+.ipynb_checkpoints/
+
+# Ignore sensitive files (if any)
+.env

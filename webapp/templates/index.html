@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Customer Churn Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Customer Churn Predictor</h1>
+    <form id="predict-form">
+      <label>Age <input name="age" type="number" value="35"/></label>
+      <label>Plan
+        <select name="plan">
+          <option>Basic</option><option>Plus</option><option>Premium</option>
+        </select>
+      </label>
+      <label>Monthly Charges <input name="monthly_charges" type="number" step="0.01" value="55.00"/></label>
+      <label>Tenure (months) <input name="tenure_months" type="number" value="12"/></label>
+      <label>International Plan
+        <select name="international_plan"><option>No</option><option>Yes</option></select>
+      </label>
+      <label>Number of Complaints <input name="num_complaints" type="number" value="0"/></label>
+      <label>Avg Minutes / Month <input name="avg_minutes_per_month" type="number" value="800"/></label>
+      <label>Data Usage (GB) <input name="data_usage_gb" type="number" step="0.1" value="5.0"/></label>
+      <button type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('predict-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const resp = await fetch('/predict', { method: 'POST', body: data });
+      const json = await resp.json();
+      document.getElementById('result').innerText = 'Churn probability: ' + (json.churn_probability*100).toFixed(2) + '%';
+    })
+  </script>
+</body>
+</html>
